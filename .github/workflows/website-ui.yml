@@ -1,0 +1,77 @@
+name: Website UI tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths:
+      - 'tests/ui/**'
+      - '.github/workflows/website-ui.yml'
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Cloudflare preview origin (leave blank for the live site)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: website-ui-${{ github.event_name == 'push' && 'production' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Desktop Chromium and mobile WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tests/ui
+    env:
+      SITE_URL: ${{ inputs.site_url || 'https://www.craigpeters.me' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Wait for Cloudflare to deploy this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..30}; do
+            result=$(gh api --method GET "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              -f 'check_name=Workers Builds: craigpetersme' \
+              --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")] | first | if .status == "completed" then .conclusion else "waiting" end')
+            case "$result" in
+              success) exit 0 ;;
+              skipped|neutral) echo "Cloudflare reported $result. Testing the current live site."; exit 0 ;;
+              waiting) echo "Waiting for Cloudflare Workers Builds (attempt $attempt of 30)" ;;
+              *) echo "::error::Cloudflare Workers Builds finished with $result"; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo '::error::No completed Cloudflare build for this commit. Check Workers Builds in GitHub or Cloudflare.'
+          exit 1
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Install the test runner
+        run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Test the deployed site
+        run: npm test
+      - name: Upload the HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: website-ui-report
+          path: tests/ui/playwright-report/
+          retention-days: 14
