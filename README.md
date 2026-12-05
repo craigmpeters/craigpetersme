@@ -77,3 +77,20 @@ selectors. The article and gallery checks select the first available entry,
 so they continue to work when you publish new content. For a Playwright upgrade,
 run `npm install -D -E @playwright/test@VERSION` in `tests/ui` and commit the
 updated manifest and lockfile together.
+
+### Trigger the suite from Cloudflare after deployment
+
+In Workers & Pages, select the `craigpetersme` Worker and open **Settings → Build**.
+Add `WEBSITE_UI_DISPATCH_TOKEN` as a secret under **Build variables and secrets**.
+Use a fine-grained GitHub token restricted to this repository with **Actions: write**.
+Once this script is on `master`, set the production **Deploy command** to:
+
+```sh
+npx wrangler deploy && node scripts/trigger-website-ui.mjs
+```
+
+The command dispatches **Website UI tests** after a successful production deploy.
+The request uses the existing workflow's default live-site URL. Dispatch errors
+appear in Cloudflare's build log, and the successful deployment keeps its status.
+After verifying a production deployment produced a `workflow_dispatch` run in
+GitHub Actions, remove the workflow's `push` trigger to avoid duplicate runs.
