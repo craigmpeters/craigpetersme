@@ -31,3 +31,49 @@ No `/public` prefix is needed. The editable default artwork is in
 `public/social/default.svg`; regenerate its PNG after editing it with Sharp.
 Check the selection logic with `node --test tests/social.test.mjs`.
 Social networks may cache older previews after a deployment.
+
+## Website UI tests
+
+The [Playwright tests](tests/ui/website.spec.js) open the deployed site in
+desktop Chromium and an emulated iPhone using WebKit. They cover the homepage,
+navigation and the mobile menu, opening an article, loading a full-size photo,
+and finding Clarity's App Store listing and privacy policy.
+
+### Run and review
+
+In GitHub, open **Actions → Website UI tests**. Select **Run workflow** to
+check the live site. To check a Cloudflare preview, paste its HTTPS origin in
+the optional `site_url` field. Use the deployment-specific preview URL when
+checking a particular commit. The workflow also runs daily at 07:23 UTC and
+after pushes to `master`. On a push it waits for the Cloudflare Workers Builds
+check for that commit. A pull request that edits the tests runs them against
+the current live site. Preview testing happens on demand.
+
+Open a run to see which tests passed. Download **website-ui-report** from
+**Artifacts**, unzip it, and use `npm run report -- /path/to/unzipped-report`
+from `tests/ui`. Failed tests include a screenshot and a browser trace.
+
+### Run and edit locally
+
+From the repository root, use the Node version in `.nvmrc`, then run:
+
+```sh
+cd tests/ui
+npm ci
+npx playwright install chromium webkit
+npm test
+npm run report
+```
+
+On Linux, use `npx playwright install --with-deps chromium webkit` if system
+libraries are missing. To target a preview locally, run
+`SITE_URL=https://your-preview.example npm test`. For one test, use
+`npm test -- -g 'gallery photo'`. For a browser you can interact with, use
+`npm test -- --ui`.
+
+Edit `tests/ui/website.spec.js` to change what passes. Write each test as a
+visitor journey and use accessible names such as link labels and headings for
+selectors. The article and gallery checks select the first available entry,
+so they continue to work when you publish new content. For a Playwright upgrade,
+run `npm install -D -E @playwright/test@VERSION` in `tests/ui` and commit the
+updated manifest and lockfile together.
