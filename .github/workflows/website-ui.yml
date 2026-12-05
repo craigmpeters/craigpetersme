@@ -28,7 +28,7 @@ jobs:
   browser-tests:
     name: Desktop Chromium and mobile WebKit
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     defaults:
       run:
         working-directory: tests/ui
@@ -43,19 +43,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for attempt in {1..30}; do
+          # Workers Builds can queue before GitHub receives its first check status.
+          deadline=$((SECONDS + 45 * 60))
+          while (( SECONDS < deadline )); do
             result=$(gh api --method GET "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
               -f 'check_name=Workers Builds: craigpetersme' \
               --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")] | first | if .status == "completed" then .conclusion else "waiting" end')
             case "$result" in
               success) exit 0 ;;
               skipped|neutral) echo "Cloudflare reported $result. Testing the current live site."; exit 0 ;;
-              waiting) echo "Waiting for Cloudflare Workers Builds (attempt $attempt of 30)" ;;
+              waiting) echo "Waiting for Cloudflare Workers Builds for $GITHUB_SHA" ;;
               *) echo "::error::Cloudflare Workers Builds finished with $result"; exit 1 ;;
             esac
-            sleep 20
+            sleep 30
           done
-          echo '::error::No completed Cloudflare build for this commit. Check Workers Builds in GitHub or Cloudflare.'
+          echo '::error::Cloudflare did not report a completed build for this commit within 45 minutes. Check Workers Builds, then rerun this job if deployment succeeds later.'
           exit 1
       - uses: actions/setup-node@v6
         with:

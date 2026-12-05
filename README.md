@@ -46,7 +46,9 @@ check the live site. To check a Cloudflare preview, paste its HTTPS origin in
 the optional `site_url` field. Use the deployment-specific preview URL when
 checking a particular commit. The workflow also runs daily at 07:23 UTC and
 after pushes to `master`. On a push it waits for the Cloudflare Workers Builds
-check for that commit. A pull request that edits the tests runs them against
+check for that commit for up to 45 minutes, including any time spent queued.
+If it times out and Cloudflare succeeds later, rerun the failed job in GitHub
+Actions. A pull request that edits the tests runs them against
 the current live site. Preview testing happens on demand.
 
 Open a run to see which tests passed. Download **website-ui-report** from
