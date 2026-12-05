@@ -88,5 +88,7 @@ test('the Clarity landing page links to its App Store listing and privacy policy
 
   await content(page).getByRole('link', { name: 'Privacy policy', exact: true }).click()
   await expect(page).toHaveURL((url) => /^\/clarity\/privacy\/?$/.test(url.pathname))
-  await expect(content(page).getByRole('heading', { name: 'Privacy Policy', exact: true })).toBeVisible()
+  // Cloudflare can serve the standalone privacy HTML as well as the Nuxt page.
+  await expect(page.getByRole('heading', { name: /^Summary of Key Points$/i })).toBeVisible()
+  await expect(page.getByText(/Download and use our mobile application \(Clarity Task Manager\)/i)).toBeVisible()
 })
