@@ -45,9 +45,9 @@ In GitHub, open **Actions → Website UI tests**. Select **Run workflow** to
 check the live site. To check a Cloudflare preview, paste its HTTPS origin in
 the optional `site_url` field. Use the deployment-specific preview URL when
 checking a particular commit. The workflow also runs daily at 07:23 UTC and
-after pushes to `master`. On a push it waits for the Cloudflare Workers Builds
-check for that commit. A pull request that edits the tests runs them against
-the current live site. Preview testing happens on demand.
+after a successful Cloudflare production deployment from `master`. A pull
+request that edits the tests runs them against the current live site. Preview
+testing happens on demand.
 
 Open a run to see which tests passed. Download **website-ui-report** from
 **Artifacts**, unzip it, and use `npm run report -- /path/to/unzipped-report`
@@ -92,5 +92,4 @@ npx wrangler deploy && node scripts/trigger-website-ui.mjs
 The command dispatches **Website UI tests** after a successful production deploy.
 The request uses the existing workflow's default live-site URL. Dispatch errors
 appear in Cloudflare's build log, and the successful deployment keeps its status.
-After verifying a production deployment produced a `workflow_dispatch` run in
-GitHub Actions, remove the workflow's `push` trigger to avoid duplicate runs.
+Automatic runs from Cloudflare appear as `workflow_dispatch` in GitHub Actions.
