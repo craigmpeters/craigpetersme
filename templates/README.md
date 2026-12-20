@@ -47,3 +47,51 @@ Below 768px, a blurred copy of each image extends behind it to both screen
 edges. The original stays sharp at its chosen size, with captions below the
 background. Images that are currently floating omit the background so it
 doesn't extend behind the adjacent text. This is automatic.
+
+## Maturity assessment
+
+In Nuxt Studio, type `/`, choose **Maturity Assessment** and open its properties.
+The default example asks what happens when a patch is ready halfway through a
+sprint. Each block describes one practice. Readers can compare the descriptions
+with their last real incident. The block collects no answers and assigns no score.
+
+Choose **Starting example** to switch between deployment, intelligence,
+visibility, risk, remediation, assurance, resilience and governance. The
+[examples](../utils/maturityExamples.ts) are illustrative. Any fields you
+fill in override the example, even after switching examples. Clear an override
+to restore that field. Choose **custom** to use only your own text. Empty
+levels are omitted and the remaining levels keep their numbers.
+
+In Markdown, a complete example takes two lines.
+
+```md
+::maturity-assessment{example="risk"}
+::
+```
+
+For a custom block, use the following structure. Describe observable behaviour
+at each level and finish with a question the reader can answer from records.
+
+```md
+::maturity-assessment
+---
+example: custom
+title: Supplier notifications
+question: Who acts when a supplier publishes an urgent advisory?
+reactive: Someone forwards an email to a colleague.
+managed: A named team checks a shared inbox each morning.
+accelerated: Incoming notices create tickets for a triage team.
+eventDriven: The notice reaches affected service owners immediately and escalates if nobody responds.
+adaptive: Teams use missed alerts to test and refine routing rules under review.
+evidence: Trace the last out-of-hours alert to the person who acknowledged it.
+---
+::
+```
+
+### Local smoke test
+
+Run `npm ci` at the root and in `tests/ui`, then install Chromium with
+`npx playwright install chromium` in `tests/ui`. For local testing only,
+copy `tests/fixtures/maturity-check.md` to `content/posts/maturity-check.md`.
+Run `npm run dev -- --port 3030` and, from the root in a second terminal,
+run `node tests/ui/maturity.mjs`. Remove the copy before publishing.

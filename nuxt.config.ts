@@ -40,9 +40,10 @@ export default defineNuxtConfig({
 
   hooks: {
     'components:extend'(components) {
-      // Make Diagram available in Studio before the first post uses it.
-      const diagram = components.find(c => c.pascalName === 'Diagram')
-      if (diagram) diagram.global = true
+      // List these blocks in Studio before the first post uses them.
+      for (const component of components) {
+        if (['Diagram', 'MaturityAssessment'].includes(component.pascalName)) component.global = true
+      }
     }
   },
 
