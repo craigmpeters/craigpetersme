@@ -1,7 +1,15 @@
 <script setup lang="ts">
+import { cmmiExamples, cmmiLabels } from '~/utils/cmmiExamples'
 import { maturityExamples } from '~/utils/maturityExamples'
 
 const props = withDefaults(defineProps<{
+  framework?: 'custom' | 'cmmi-maturity' | 'cmmi-capability'
+  level0?: string
+  level1?: string
+  level2?: string
+  level3?: string
+  level4?: string
+  level5?: string
   example?: 'deployment' | 'intelligence' | 'visibility' | 'risk' | 'remediation' | 'assurance' | 'resilience' | 'governance' | 'custom'
   title?: string
   question?: string
@@ -11,12 +19,19 @@ const props = withDefaults(defineProps<{
   eventDriven?: string
   adaptive?: string
   evidence?: string
-}>(), { example: 'deployment' })
+}>(), { framework: 'custom', example: 'deployment' })
 
 if (typeof defineStudioMeta !== 'undefined') {
   defineStudioMeta({
     props: {
-      example: { label: 'Starting example', description: 'Blank fields use the example. Choose custom to start empty. Your text takes precedence when switching examples.' },
+      framework: { label: 'Framework', description: 'Custom uses the original five descriptions. CMMI uses the numbered fields below. Select custom under Starting example to suppress all example text.' },
+      level0: { input: 'textarea', label: 'CMMI 0 · Incomplete' },
+      level1: { input: 'textarea', label: 'CMMI 1 · Initial' },
+      level2: { input: 'textarea', label: 'CMMI 2 · Managed' },
+      level3: { input: 'textarea', label: 'CMMI 3 · Defined' },
+      level4: { input: 'textarea', label: 'Maturity only 4 · Quantitatively Managed' },
+      level5: { input: 'textarea', label: 'Maturity only 5 · Optimizing' },
+      example: { label: 'Starting example', description: 'Named examples apply to the custom framework. Each CMMI view has its own example.' },
       title: { label: 'Capability' },
       question: { input: 'textarea', label: 'Assessment question' },
       reactive: { input: 'textarea', label: '1 · Reactive' },
@@ -29,15 +44,28 @@ if (typeof defineStudioMeta !== 'undefined') {
   })
 }
 
-const example = computed(() => props.example === 'custom' ? undefined : maturityExamples[props.example])
-const labels = ['Reactive', 'Managed', 'Accelerated', 'Event-driven', 'Adaptive']
-const levels = computed(() => [
-  props.reactive, props.managed, props.accelerated, props.eventDriven, props.adaptive,
-].map((value, i) => ({
-  number: i + 1,
-  label: labels[i],
-  text: value?.trim() || example.value?.levels[i],
-})).filter(level => level.text))
+const model = computed(() => {
+  if (props.framework === 'cmmi-maturity' || props.framework === 'cmmi-capability') {
+    return cmmiExamples[props.framework]
+  }
+})
+const example = computed(() => props.example === 'custom'
+  ? undefined
+  : model.value ?? maturityExamples[props.example])
+
+const levels = computed(() => {
+  const labels = model.value
+    ? cmmiLabels.slice(0, model.value.levels.length)
+    : ['Reactive', 'Managed', 'Accelerated', 'Event-driven', 'Adaptive']
+  const overrides = model.value
+    ? [props.level0, props.level1, props.level2, props.level3, props.level4, props.level5]
+    : [props.reactive, props.managed, props.accelerated, props.eventDriven, props.adaptive]
+  return labels.map((label, i) => ({
+    number: model.value ? i : i + 1,
+    label,
+    text: overrides[i]?.trim() || example.value?.levels[i],
+  })).filter(level => level.text)
+})
 const heading = useId()
 const question = computed(() => props.question?.trim() || example.value?.question)
 const evidence = computed(() => props.evidence?.trim() || example.value?.evidence)
@@ -46,7 +74,7 @@ const evidence = computed(() => props.evidence?.trim() || example.value?.evidenc
 <template>
   <section class="assessment" :aria-labelledby="heading">
     <header>
-      <div class="eyebrow">Maturity assessment</div>
+      <div class="eyebrow">{{ model?.heading || 'Maturity assessment' }}</div>
       <h2 :id="heading">{{ title?.trim() || example?.title || 'Capability' }}</h2>
       <div v-if="question">{{ question }}</div>
     </header>
@@ -56,8 +84,11 @@ const evidence = computed(() => props.evidence?.trim() || example.value?.evidenc
         <div><strong>{{ level.label }}</strong>{{ level.text }}</div>
       </li>
     </ol>
-    <footer v-if="evidence">
-      <strong>Evidence to check</strong>{{ evidence }}
+    <footer v-if="evidence || model">
+      <small v-if="model">Illustrative example only. A formal CMMI appraisal covers more than this scenario.</small>
+      <template v-if="evidence">
+        <strong>Evidence to check</strong>{{ evidence }}
+      </template>
     </footer>
   </section>
 </template>
@@ -106,5 +137,7 @@ header, footer { padding: 1.15rem; background: var(--surface); }
   text-align: center;
 }
 strong { display: block; margin-bottom: .2rem; }
+footer small { display: block; font-size: .85rem; }
+footer small + strong { margin-top: .65rem; }
 footer { border-top: 1px solid var(--border); font-size: .95rem; }
 </style>

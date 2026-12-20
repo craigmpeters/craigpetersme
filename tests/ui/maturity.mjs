@@ -8,7 +8,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('http://localhost:3030/posts/maturity-check/')
   const blocks = page.locator('article .assessment')
-  await expect(blocks).toHaveCount(9)
+  await expect(blocks).toHaveCount(12)
   await expect(blocks.first()).toContainText('halfway through a sprint')
   for (let i = 0; i < 9; i++) {
     const block = blocks.nth(i)
@@ -23,7 +23,18 @@ try {
     }
   }
   const ids = await blocks.evaluateAll(items => items.map(el => el.getAttribute('aria-labelledby')))
-  expect(new Set(ids).size).toBe(9)
+  expect(new Set(ids).size).toBe(12)
+  const labels = ['Incomplete', 'Initial', 'Managed', 'Defined', 'Quantitatively Managed', 'Optimizing']
+  for (const [index, count] of [[9, 6], [10, 4]]) {
+    const block = blocks.nth(index)
+    await expect(block.locator('li strong')).toHaveText(labels.slice(0, count))
+    await expect(block.locator('.number')).toHaveText(labels.slice(0, count).map((_, i) => String(i)))
+    await expect(block.locator('footer')).toContainText('Illustrative example')
+  }
+  await expect(blocks.last().locator('.number')).toHaveText(['0', '3'])
+  await expect(blocks.last()).toContainText('Shared approach')
+  await expect(blocks.last()).not.toContainText('Outside the scale')
+  await expect(blocks.last()).not.toContainText('Legacy text')
   const surface = () => blocks.first().locator('header').evaluate(el => getComputedStyle(el).backgroundColor)
   const light = await surface()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)

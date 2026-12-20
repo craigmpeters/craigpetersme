@@ -55,7 +55,36 @@ The default example asks what happens when a patch is ready halfway through a
 sprint. Each block describes one practice. Readers can compare the descriptions
 with their last real incident. The block collects no answers and assigns no score.
 
-Choose **Starting example** to switch between deployment, intelligence,
+Choose **Framework** to select the terminology. Existing blocks keep the
+original five levels when the field is omitted.
+
+| Framework | Scope | Editable fields |
+| --- | --- | --- |
+| `custom` | Original delivery model, 1–5 | `reactive` through `adaptive` |
+| `cmmi-maturity` | Organisational maturity, 0–5 | `level0` through `level5` |
+| `cmmi-capability` | Individual practice area, 0–3 | `level0` through `level3` |
+
+The [security roadmap](security-maturity-roadmap.md) is a ready-to-paste
+article section with both views. Each CMMI view has its own example.
+They illustrate [CMMI terminology](https://cmmiinstitute.com/learning/appraisals/levels)
+and do not assign a rating. The roadmap uses the NCSC Cyber Assessment
+Framework separately to ask about evidence of risk reduction.
+
+```md
+::maturity-assessment{framework="cmmi-maturity"}
+::
+
+::maturity-assessment{framework="cmmi-capability"}
+::
+```
+
+To write your own CMMI example, set **Starting example** to `custom`.
+Fill in the title, question, applicable numbered descriptions and evidence.
+Missing levels stay hidden. The original five description fields are ignored
+in CMMI views, and capability ignores levels 4 and 5. Clear any title,
+question, evidence or numbered overrides when switching to another topic.
+
+For the original `custom` framework, choose **Starting example** to switch between deployment, intelligence,
 visibility, risk, remediation, assurance, resilience and governance. The
 [examples](../utils/maturityExamples.ts) are illustrative. Any fields you
 fill in override the example, even after switching examples. Clear an override
