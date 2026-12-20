@@ -7,27 +7,33 @@ If the last couple of months has taught us anything is that there is a security 
 
 I think it is safe to say that most product managers over the next few months are going to not get much however we do need to improve systems and deliver value and because of this we need to automate security updates so that they are applied where required
 
-::diagram{source="flowchart TD
-    A[Enterprise Technology Demand]
+::diagram
+---
+title: Delivery Capability
+alt: Capability model based on planned delivery for features side by side with cyber ops
+source: |-
+  flowchart TD
+      A[Enterprise Technology Demand]
 
-    A --> B[Planned Change]
-    A --> C[Urgent Security Change]
+      A --> B[Planned Change]
+      A --> C[Urgent Security Change]
 
-    subgraph Planned Delivery
-        B --> D[Product Backlog]
-        D --> E[Sprint Planning]
-        E --> F[Development]
-    end
+      subgraph Planned Delivery
+          B --> D[Product Backlog]
+          D --> E[Sprint Planning]
+          E --> F[Development]
+      end
 
-    subgraph Security Response
-        C --> G[Risk Assessment]
-        G --> H[Immediate Remediation]
-        H --> I[Expedited Assurance]
-    end
+      subgraph Security Response
+          C --> G[Risk Assessment]
+          G --> H[Immediate Remediation]
+          H --> I[Expedited Assurance]
+      end
 
-    F --> J[Shared Delivery Platform]
-    I --> J
+      F --> J[Shared Delivery Platform]
+      I --> J
 
-    J --> K[Production]
-    K --> L[Continuous Monitoring]" title="Delivery Capability" alt="Capability model based on planned delivery for features side by side with cyber ops"}
+      J --> K[Production]
+      K --> L[Continuous Monitoring]
+---
 ::
