@@ -37,3 +37,36 @@ eventDriven: A notification starts a review.
 
 ::maturity-assessment{example="governance"}
 ::
+
+::maturity-assessment{framework="cmmi-maturity"}
+::
+
+::maturity-assessment{framework="cmmi-capability"}
+::
+
+::maturity-assessment
+---
+framework: cmmi-capability
+example: custom
+title: Check the scope
+level0: Missing evidence
+level3: Shared approach
+level4: Outside the scale
+level5: Outside the scale
+reactive: Legacy text
+---
+::
+
+::maturity-assessment{framework="ncsc-caf"}
+::
+
+::maturity-assessment
+---
+framework: ncsc-caf
+example: custom
+title: Custom outcome
+notAchieved: Missing controls
+achieved: Verified controls
+level0: Unrelated CMMI text
+---
+::
