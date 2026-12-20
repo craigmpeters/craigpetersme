@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { cafExample } from '~/utils/cafExample'
 import { cmmiExamples, cmmiLabels } from '~/utils/cmmiExamples'
 import { maturityExamples } from '~/utils/maturityExamples'
 
 const props = withDefaults(defineProps<{
-  framework?: 'custom' | 'cmmi-maturity' | 'cmmi-capability'
+  framework?: 'custom' | 'cmmi-maturity' | 'cmmi-capability' | 'ncsc-caf'
+  notAchieved?: string
+  partiallyAchieved?: string
+  achieved?: string
   level0?: string
   level1?: string
   level2?: string
@@ -24,14 +28,17 @@ const props = withDefaults(defineProps<{
 if (typeof defineStudioMeta !== 'undefined') {
   defineStudioMeta({
     props: {
-      framework: { label: 'Framework', description: 'Custom uses the original five descriptions. CMMI uses the numbered fields below. Select custom under Starting example to suppress all example text.' },
+      framework: { label: 'Framework', description: 'Custom uses the original five descriptions. CMMI uses numbered fields. NCSC CAF uses the three outcome fields. Select custom under Starting example to suppress all example text.' },
+      notAchieved: { input: 'textarea', label: 'CAF · Not Achieved' },
+      partiallyAchieved: { input: 'textarea', label: 'CAF · Partially Achieved' },
+      achieved: { input: 'textarea', label: 'CAF · Achieved' },
       level0: { input: 'textarea', label: 'CMMI 0 · Incomplete' },
       level1: { input: 'textarea', label: 'CMMI 1 · Initial' },
       level2: { input: 'textarea', label: 'CMMI 2 · Managed' },
       level3: { input: 'textarea', label: 'CMMI 3 · Defined' },
       level4: { input: 'textarea', label: 'Maturity only 4 · Quantitatively Managed' },
       level5: { input: 'textarea', label: 'Maturity only 5 · Optimizing' },
-      example: { label: 'Starting example', description: 'Named examples apply to the custom framework. Each CMMI view has its own example.' },
+      example: { label: 'Starting example', description: 'Named examples apply to the custom framework. CAF defaults to B4.d. Select custom for another outcome.' },
       title: { label: 'Capability' },
       question: { input: 'textarea', label: 'Assessment question' },
       reactive: { input: 'textarea', label: '1 · Reactive' },
@@ -44,16 +51,30 @@ if (typeof defineStudioMeta !== 'undefined') {
   })
 }
 
+const isCaf = computed(() => props.framework === 'ncsc-caf')
 const model = computed(() => {
   if (props.framework === 'cmmi-maturity' || props.framework === 'cmmi-capability') {
     return cmmiExamples[props.framework]
   }
 })
-const example = computed(() => props.example === 'custom'
-  ? undefined
-  : model.value ?? maturityExamples[props.example])
+const example = computed(() => {
+  if (props.example === 'custom') return
+  if (isCaf.value) return cafExample
+  return model.value ?? maturityExamples[props.example]
+})
+
+const outcomes = computed(() => {
+  const defaults = props.example === 'custom' ? undefined : cafExample
+  return [
+    { label: 'Not Achieved', text: props.notAchieved?.trim() || defaults?.notAchieved },
+    { label: 'Partially Achieved', text: props.partiallyAchieved?.trim() || defaults?.partiallyAchieved },
+    { label: 'Achieved', text: props.achieved?.trim() || defaults?.achieved },
+  ].filter(outcome => outcome.text)
+})
 
 const levels = computed(() => {
+  const preset = example.value
+  const descriptions = preset && 'levels' in preset ? preset.levels : []
   const labels = model.value
     ? cmmiLabels.slice(0, model.value.levels.length)
     : ['Reactive', 'Managed', 'Accelerated', 'Event-driven', 'Adaptive']
@@ -63,7 +84,7 @@ const levels = computed(() => {
   return labels.map((label, i) => ({
     number: model.value ? i : i + 1,
     label,
-    text: overrides[i]?.trim() || example.value?.levels[i],
+    text: overrides[i]?.trim() || descriptions[i],
   })).filter(level => level.text)
 })
 const heading = useId()
@@ -74,18 +95,31 @@ const evidence = computed(() => props.evidence?.trim() || example.value?.evidenc
 <template>
   <section class="assessment" :aria-labelledby="heading">
     <header>
-      <div class="eyebrow">{{ model?.heading || 'Maturity assessment' }}</div>
-      <h2 :id="heading">{{ title?.trim() || example?.title || 'Capability' }}</h2>
+      <div class="eyebrow">{{ isCaf ? 'NCSC · Cyber Assessment Framework' : model?.heading || 'Maturity assessment' }}</div>
+      <h2 :id="heading">{{ title?.trim() || example?.title || (isCaf ? 'Contributing outcome' : 'Capability') }}</h2>
       <div v-if="question">{{ question }}</div>
     </header>
-    <ol v-if="levels.length" role="list">
+    <template v-if="isCaf">
+      <dl v-if="outcomes.length">
+        <div v-for="outcome in outcomes" :key="outcome.label">
+          <dt>{{ outcome.label }}</dt>
+          <dd>{{ outcome.text }}</dd>
+        </div>
+      </dl>
+    </template>
+    <ol v-else-if="levels.length" role="list">
       <li v-for="level in levels" :key="level.number" :value="level.number">
         <span class="number">{{ level.number }}</span>
         <div><strong>{{ level.label }}</strong>{{ level.text }}</div>
       </li>
     </ol>
-    <footer v-if="evidence || model">
-      <small v-if="model">Illustrative example only. A formal CMMI appraisal covers more than this scenario.</small>
+    <footer v-if="evidence || model || isCaf">
+      <small v-if="isCaf">
+        Illustrative indicators. Check the full criteria in the
+        <a v-if="example" href="https://www.ncsc.gov.uk/files/NCSC-Cyber-Assessment-Framework-4.0.pdf#page=45">NCSC CAF 4.0 guidance for B4.d</a>
+        <a v-else href="https://www.ncsc.gov.uk/collection/cyber-assessment-framework">NCSC Cyber Assessment Framework</a>.
+      </small>
+      <small v-else-if="model">Illustrative example only. A formal CMMI appraisal covers more than this scenario.</small>
       <template v-if="evidence">
         <strong>Evidence to check</strong>{{ evidence }}
       </template>
@@ -118,6 +152,10 @@ header, footer { padding: 1.15rem; background: var(--surface); }
   color: var(--accent);
 }
 .assessment h2 { margin: .35rem 0; font-size: 1.35rem; }
+.assessment dl, .assessment dd { margin: 0; padding: 0; }
+.assessment dl > div { padding: 1rem 1.15rem; border-top: 1px solid var(--border); }
+.assessment dt { font-weight: 650; margin-bottom: .2rem; color: var(--accent); }
+footer a { text-decoration: underline; }
 .assessment ol { padding: 0; margin: 0; list-style: none; }
 .assessment li {
   display: grid;

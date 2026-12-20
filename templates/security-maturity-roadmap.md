@@ -26,7 +26,10 @@ I'd try triggering an assessment as soon as an advisory matches a version we run
 
 ## Did we actually reduce the risk?
 
-For a UK perspective, I'd use the NCSC's [Cyber Assessment Framework](https://www.ncsc.gov.uk/collection/cyber-assessment-framework). Outcome **B4.d, Vulnerability Management**, asks us to focus on the impact of known vulnerabilities on essential functions.
+The [NCSC Cyber Assessment Framework](https://www.ncsc.gov.uk/collection/cyber-assessment-framework) asks a different question. Can we demonstrate that we protected the essential service?
+
+::maturity-assessment{framework="ncsc-caf"}
+::
 
 Run the Friday exercise again, this time without a patch. Can we show which services are exposed, what temporary protection is in place and how we checked that it works? Who will revisit the decision when the supplier releases a fix?
 

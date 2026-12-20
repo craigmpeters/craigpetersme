@@ -63,9 +63,10 @@ original five levels when the field is omitted.
 | `custom` | Original delivery model, 1–5 | `reactive` through `adaptive` |
 | `cmmi-maturity` | Organisational maturity, 0–5 | `level0` through `level5` |
 | `cmmi-capability` | Individual practice area, 0–3 | `level0` through `level3` |
+| `ncsc-caf` | NCSC contributing outcome, unnumbered | `notAchieved`, `partiallyAchieved`, `achieved` |
 
 The [security roadmap](security-maturity-roadmap.md) is a ready-to-paste
-article section with both views. Each CMMI view has its own example.
+article section with both CMMI views and a CAF example. Each CMMI view has its own example.
 They illustrate [CMMI terminology](https://cmmiinstitute.com/learning/appraisals/levels)
 and do not assign a rating. The roadmap uses the NCSC Cyber Assessment
 Framework separately to ask about evidence of risk reduction.
@@ -116,6 +117,24 @@ evidence: Trace the last out-of-hours alert to the person who acknowledged it.
 ---
 ::
 ```
+
+### NCSC Cyber Assessment Framework
+
+Select **ncsc-caf** in Studio to show an illustrative assessment of
+[B4.d Vulnerability Management](https://www.ncsc.gov.uk/files/NCSC-Cyber-Assessment-Framework-4.0.pdf#page=45).
+The descriptions are examples of evidence for each judgement. The block does
+not score a service or convert CMMI levels into CAF outcomes.
+
+```md
+::maturity-assessment{framework="ncsc-caf"}
+::
+```
+
+For another contributing outcome, set **Starting example** to **custom**,
+enter the title and question, and fill in the relevant CAF fields. Omit
+`partiallyAchieved` where the NCSC provides only two judgements. In custom
+mode blank fields stay hidden. Otherwise blank fields use the B4.d text.
+Use **Evidence prompt** to suggest records readers can check.
 
 ### Local smoke test
 

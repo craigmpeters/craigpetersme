@@ -56,3 +56,17 @@ level5: Outside the scale
 reactive: Legacy text
 ---
 ::
+
+::maturity-assessment{framework="ncsc-caf"}
+::
+
+::maturity-assessment
+---
+framework: ncsc-caf
+example: custom
+title: Custom outcome
+notAchieved: Missing controls
+achieved: Verified controls
+level0: Unrelated CMMI text
+---
+::
