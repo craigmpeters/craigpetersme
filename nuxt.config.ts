@@ -38,6 +38,14 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    'components:extend'(components) {
+      // Make Diagram available in Studio before the first post uses it.
+      const diagram = components.find(c => c.pascalName === 'Diagram')
+      if (diagram) diagram.global = true
+    }
+  },
+
   modules: [
     '@nuxt/content',
     '@nuxt/image',

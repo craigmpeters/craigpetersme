@@ -93,3 +93,59 @@ The command dispatches **Website UI tests** after a successful production deploy
 The request uses the existing workflow's default live-site URL. Dispatch errors
 appear in Cloudflare's build log, and the successful deployment keeps its status.
 Automatic runs from Cloudflare appear as `workflow_dispatch` in GitHub Actions.
+
+## Diagrams in Nuxt Studio
+
+Type `/`, choose **Diagram**, then open its properties. Choose a template to
+preview an example. The default is architecture. Network, authentication,
+API, comparison, decision, process and sequence are also available.
+
+Paste Mermaid into **Mermaid source** to replace the example. The first
+line determines the diagram type. Choosing a template never overwrites your
+text. Clear the source to return to the example. To adapt a starter, copy
+its text from [diagramTemplates.ts](utils/diagramTemplates.ts).
+
+```text
+flowchart TD
+  Browser --> Proxy:::infrastructure
+  Proxy --> Blog:::application
+  Blog --> DB[(Posts)]:::database
+```
+
+Flowcharts starting with `flowchart` or `graph` can use the shared roles
+`external`, `infrastructure`, `application`, `security`, `database` and
+`messaging`. Set a descriptive text alternative and optionally a title or
+caption. Auto follows the page theme. Light and dark lock the palette.
+Turn off fullscreen to hide the expand button.
+
+In Markdown, use a fenced `mermaid` block for a quick diagram. For more
+control, use the Diagram component with a nested code block as below.
+An explicit source property takes precedence over nested code.
+
+````md
+::diagram
+---
+title: Request flow
+alt: The browser requests posts from the blog API.
+theme: auto
+fullscreen: true
+---
+```text
+sequenceDiagram
+  Browser->>API: GET /posts
+  API-->>Browser: Posts
+```
+::
+````
+
+Rendering runs in the browser. Readers without JavaScript see the source.
+Invalid syntax keeps the source visible with a message.
+
+### Local diagram smoke test
+
+Install the dependencies in the project root and in tests/ui with npm ci.
+Install Chromium with `npx playwright install chromium` in tests/ui.
+From the project root, copy tests/fixtures/diagram-test.md into content/
+and run `npm run dev -- --port 3030`. In another terminal, run
+`node tests/ui/diagrams.mjs` from the root. Remove the temporary content
+file afterwards so the test article stays out of the published site.
