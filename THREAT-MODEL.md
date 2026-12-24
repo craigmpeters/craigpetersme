@@ -102,13 +102,14 @@ The owner operates a single publication with no reader accounts or separate cust
 
 ### S5 Media, metadata, links and static assets
 
-- paths: `composables/useSocialMeta.ts`, `utils/social.mjs`, `components/content/ProseImg.vue`, `public/**`, `nuxt.config.ts`
+- paths: `app.vue`, `composables/useSocialMeta.ts`, `utils/social.mjs`, `components/content/ProseImg.vue`, `public/**`, `nuxt.config.ts`
 - reached by: P1, P2, P3, P4, P5
 - input: route paths, front matter, Markdown image references, media attributes and public uploads.
 - invariants:
   - I14 Social URL helper returns only HTTP or HTTPS URLs; invalid or other-scheme image candidates fall back through the defined selection order. Enforced: `utils/social.mjs` `absoluteUrl` and `socialImage`. The helper permits intentional external HTTP(S) images.
   - I15 Social metadata is produced via the Nuxt SEO/head APIs; canonical and preview image URLs use the shared helper. Enforced: `composables/useSocialMeta.ts` `useSocialMeta`.
   - I16 The runtime image configuration selects a static provider outside development. Enforced: `nuxt.config.ts` `image.provider`. Do not assume this configuration alone is a network-security policy.
+  - I21 External social links in both navigation layouts open separate tabs with explicit opener isolation. Enforced: `app.vue` mobile and desktop external anchors (`target="_blank" rel="noopener"`).
 - sinks: public assets, browser image loads, page metadata and social crawler-visible URLs.
 
 ### S6 Build, dependency and deployment automation
