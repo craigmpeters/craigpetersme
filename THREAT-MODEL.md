@@ -1,7 +1,7 @@
 # Threat model: craigpeters.me
 <!-- threat-model-format: 1 -->
 
-**Status:** Draft for owner review. This describes intended trust boundaries and controls visible in the repository, not a security assessment or a claim that every control is effective. Items marked `(assumed)` require owner confirmation.
+**Status:** Owner-approved threat model. This describes intended trust boundaries and controls visible in the repository, not a security assessment or a claim that every control is effective. Items marked `(assumed)` remain subject to operational verification.
 
 ## System
 
@@ -32,13 +32,13 @@ The owner operates a single publication with no reader accounts or separate cust
 
 ## Wanted
 
-- W1 Unauthorised Studio sign-in, session reuse or identity confusion that enables editing or publishing as an authorised moderator. Where: S1, S6. Why: protects editorial authority and public content integrity (assumed).
-- W2 Disclosure or misuse of build/runtime secrets, repository credentials or session material, including via browser bundles, HTTP responses, public assets or automation logs. Where: S1, S2, S6. Why: protects deployment and editorial authority (assumed).
-- W3 Content-derived or third-party data gaining unintended script execution, arbitrary navigation or access to another principal's browser/session context. Where: S2, S3, S4, S5. Why: protects visitors and editors from active content (assumed).
-- W4 A visitor causing server-side requests outside the intended upstream trust boundary, accessing non-public resources, or causing material upstream/Worker resource abuse. Where: S4, S5. Why: protects services and operational cost (assumed).
-- W5 A contribution, dependency, build setting or test workflow crossing into production deployment or secret access without the intended authorisation. Where: S1, S6. Why: protects the release chain (assumed).
-- W6 Incorrect content selection, cache or publication behaviour that defeats the owner's intended editorial state or alters public metadata/media. Where: S2, S5, S6. Why: protects the integrity of the public site; do not assume committed drafts are private (assumed).
-- W7 Unauthenticated or low-privilege requests causing material persistent unavailability or excessive cost, rather than merely slowing the attacker's own browser. Where: S2, S3, S4, S5, S6. Why: protects availability (assumed).
+- W1 Unauthorised Studio sign-in, session reuse or identity confusion that enables editing or publishing as an authorised moderator. Where: S1, S6. Why: protects editorial authority and public content integrity.
+- W2 Disclosure or misuse of build/runtime secrets, repository credentials or session material, including via browser bundles, HTTP responses, public assets or automation logs. Where: S1, S2, S6. Why: protects deployment and editorial authority.
+- W3 Content-derived or third-party data gaining unintended script execution, arbitrary navigation or access to another principal's browser/session context. Where: S2, S3, S4, S5. Why: protects visitors and editors from active content.
+- W4 A visitor causing server-side requests outside the intended upstream trust boundary, accessing non-public resources, or causing material upstream/Worker resource abuse. Where: S4, S5. Why: protects services and operational cost.
+- W5 A contribution, dependency, build setting or test workflow crossing into production deployment or secret access without the intended authorisation. Where: S1, S6. Why: protects the release chain.
+- W6 Incorrect content selection, cache or publication behaviour that defeats the owner's intended editorial state or alters public metadata/media. Where: S2, S5, S6. Why: protects the integrity of the public site; do not assume committed drafts are private.
+- W7 Unauthenticated or low-privilege requests causing material persistent unavailability or excessive cost, rather than merely slowing the attacker's own browser. Where: S2, S3, S4, S5, S6. Why: protects availability.
 
 ## Not wanted
 
@@ -129,4 +129,4 @@ The owner operates a single publication with no reader accounts or separate cust
 - G2 Source-controlled build and deployment targets are explicit. Enforced: `nuxt.config.ts` `studio.repository`, `wrangler.toml` `main`/`assets`, `scripts/trigger-website-ui.mjs` fixed endpoint/ref.
 - G3 Ordinary local environment files and generated application output are excluded from Git by repository ignore rules. Enforced: `.gitignore` entries `.env`, `.nuxt`, `.output`. Ignore rules alone do not prevent secret disclosure; never commit real credentials or confidential content.
 
-Owner review: confirm the editor/visitor trust model, actual production and preview configuration, desired draft semantics, risk priorities and any formally accepted exclusions before treating this draft as authoritative.
+Maintenance: verify deployment assumptions against actual production and preview configuration, and update the threat model when trust boundaries, publication behaviour, priorities or formally accepted exclusions change.
