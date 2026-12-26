@@ -98,15 +98,15 @@
       <div class="border-t border-black/10 dark:border-white/10 pt-3">
         <h3 class="text-xs uppercase tracking-widest opacity-50 mb-2 px-3">Find me on</h3>
         <ul class="flex flex-wrap gap-1 px-2">
-          <li><a href="https://bsky.app/profile/craigpeters.me" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Bluesky"><font-awesome :icon="faBluesky" class="w-5 h-5" /></a></li>
-          <li><a href="https://letterboxd.com/craigmpeters/" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Letterboxd"><font-awesome :icon="faLetterboxd" class="w-5 h-5" /></a></li>
-          <li><a href="https://github.com/craigmpeters" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="GitHub"><font-awesome :icon="faGithub" class="w-5 h-5" /></a></li>
-          <li><a href="https://discordapp.com/users/283708674357198853" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Discord"><font-awesome :icon="faDiscord" class="w-5 h-5" /></a></li>
+          <li><a href="https://bsky.app/profile/craigpeters.me" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Bluesky"><font-awesome :icon="faBluesky" class="w-5 h-5" /></a></li>
+          <li><a href="https://letterboxd.com/craigmpeters/" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Letterboxd"><font-awesome :icon="faLetterboxd" class="w-5 h-5" /></a></li>
+          <li><a href="https://github.com/craigmpeters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="GitHub"><font-awesome :icon="faGithub" class="w-5 h-5" /></a></li>
+          <li><a href="https://discordapp.com/users/283708674357198853" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Discord"><font-awesome :icon="faDiscord" class="w-5 h-5" /></a></li>
           <li><a href="mailto:craig@craigpeters.me" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Email"><font-awesome :icon="faAt" class="w-5 h-5" /></a></li>
-          <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Flickr"><font-awesome :icon="faFlickr" class="w-5 h-5" /></a></li>
-          <li><a href="https://linkedin.com/in/craigmpeters" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="LinkedIn"><font-awesome :icon="faLinkedin" class="w-5 h-5" /></a></li>
-          <li><a href="https://www.goodreads.com/user/show/187014383-craig-peters" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Goodreads"><font-awesome :icon="faGoodreads" class="w-5 h-5" /></a></li>
-          <li v-if="showBmac"><a href="https://buymeacoffee.com/craigmpeters" target="_new" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Buy me a coffee"><font-awesome :icon="faMugHot" class="w-5 h-5" /></a></li>
+          <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Flickr"><font-awesome :icon="faFlickr" class="w-5 h-5" /></a></li>
+          <li><a href="https://linkedin.com/in/craigmpeters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="LinkedIn"><font-awesome :icon="faLinkedin" class="w-5 h-5" /></a></li>
+          <li><a href="https://www.goodreads.com/user/show/187014383-craig-peters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Goodreads"><font-awesome :icon="faGoodreads" class="w-5 h-5" /></a></li>
+          <li v-if="showBmac"><a href="https://buymeacoffee.com/craigmpeters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Buy me a coffee"><font-awesome :icon="faMugHot" class="w-5 h-5" /></a></li>
         </ul>
       </div>
     </div>
@@ -162,15 +162,15 @@
         <div>
           <h3 class="text-xs uppercase tracking-widest opacity-50 mb-2 px-3">Find me on</h3>
           <ul class="flex flex-col gap-0.5 text-sm">
-            <li><a href="https://bsky.app/profile/craigpeters.me" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faBluesky" class="w-4 shrink-0" /> Bluesky</a></li>
-            <li><a href="https://letterboxd.com/craigmpeters/" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLetterboxd" class="w-4 shrink-0" /> Letterboxd</a></li>
-            <li><a href="https://github.com/craigmpeters" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faGithub" class="w-4 shrink-0" /> GitHub</a></li>
-            <li><a href="https://discordapp.com/users/283708674357198853" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faDiscord" class="w-4 shrink-0" /> Discord</a></li>
+            <li><a href="https://bsky.app/profile/craigpeters.me" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faBluesky" class="w-4 shrink-0" /> Bluesky</a></li>
+            <li><a href="https://letterboxd.com/craigmpeters/" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLetterboxd" class="w-4 shrink-0" /> Letterboxd</a></li>
+            <li><a href="https://github.com/craigmpeters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faGithub" class="w-4 shrink-0" /> GitHub</a></li>
+            <li><a href="https://discordapp.com/users/283708674357198853" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faDiscord" class="w-4 shrink-0" /> Discord</a></li>
             <li><a href="mailto:craig@craigpeters.me" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faAt" class="w-4 shrink-0" /> Email</a></li>
-            <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faFlickr" class="w-4 shrink-0" /> Flickr</a></li>
-            <li><a href="https://linkedin.com/in/craigmpeters" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLinkedin" class="w-4 shrink-0" /> LinkedIn</a></li>
-            <li><a href="https://www.goodreads.com/user/show/187014383-craig-peters" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faGoodreads" class="w-4 shrink-0" /> Goodreads</a></li>
-            <li v-if="showBmac"><a href="https://buymeacoffee.com/craigmpeters" target="_new" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faMugHot" class="w-4 shrink-0" /> Buy me a coffee</a></li>
+            <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faFlickr" class="w-4 shrink-0" /> Flickr</a></li>
+            <li><a href="https://linkedin.com/in/craigmpeters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLinkedin" class="w-4 shrink-0" /> LinkedIn</a></li>
+            <li><a href="https://www.goodreads.com/user/show/187014383-craig-peters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faGoodreads" class="w-4 shrink-0" /> Goodreads</a></li>
+            <li v-if="showBmac"><a href="https://buymeacoffee.com/craigmpeters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faMugHot" class="w-4 shrink-0" /> Buy me a coffee</a></li>
           </ul>
         </div>
 
