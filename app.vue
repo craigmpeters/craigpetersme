@@ -1,5 +1,5 @@
 <script setup>
-  import { faLetterboxd, faBluesky, faGithub, faDiscord, faFlickr, faLinkedin, faGoodreads } from '@fortawesome/free-brands-svg-icons'
+  import { faLetterboxd, faBluesky, faGithub, faDiscord, faPlaystation, faFlickr, faLinkedin, faGoodreads } from '@fortawesome/free-brands-svg-icons'
   import { faAt, faMugHot, faPen, faImage, faUser, faEnvelope, faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 
   const route = useRoute()
@@ -102,6 +102,7 @@
           <li><a href="https://letterboxd.com/craigmpeters/" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Letterboxd"><font-awesome :icon="faLetterboxd" class="w-5 h-5" /></a></li>
           <li><a href="https://github.com/craigmpeters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="GitHub"><font-awesome :icon="faGithub" class="w-5 h-5" /></a></li>
           <li><a href="https://discordapp.com/users/283708674357198853" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Discord"><font-awesome :icon="faDiscord" class="w-5 h-5" /></a></li>
+          <li><a href="https://profile.playstation.com/Kelmantis" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="PlayStation" aria-label="PlayStation"><font-awesome :icon="faPlaystation" class="w-5 h-5" /></a></li>
           <li><a href="mailto:craig@craigpeters.me" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Email"><font-awesome :icon="faAt" class="w-5 h-5" /></a></li>
           <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="Flickr"><font-awesome :icon="faFlickr" class="w-5 h-5" /></a></li>
           <li><a href="https://linkedin.com/in/craigmpeters" target="_blank" rel="noopener" class="p-2 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors block" title="LinkedIn"><font-awesome :icon="faLinkedin" class="w-5 h-5" /></a></li>
@@ -166,6 +167,7 @@
             <li><a href="https://letterboxd.com/craigmpeters/" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLetterboxd" class="w-4 shrink-0" /> Letterboxd</a></li>
             <li><a href="https://github.com/craigmpeters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faGithub" class="w-4 shrink-0" /> GitHub</a></li>
             <li><a href="https://discordapp.com/users/283708674357198853" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faDiscord" class="w-4 shrink-0" /> Discord</a></li>
+            <li><a href="https://profile.playstation.com/Kelmantis" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faPlaystation" class="w-4 shrink-0" /> PlayStation</a></li>
             <li><a href="mailto:craig@craigpeters.me" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faAt" class="w-4 shrink-0" /> Email</a></li>
             <li><a href="https://www.flickr.com/photos/craigmpeters/" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faFlickr" class="w-4 shrink-0" /> Flickr</a></li>
             <li><a href="https://linkedin.com/in/craigmpeters" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-black/10 transition-colors"><font-awesome :icon="faLinkedin" class="w-4 shrink-0" /> LinkedIn</a></li>
