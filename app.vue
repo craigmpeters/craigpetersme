@@ -3,6 +3,7 @@
   import { faAt, faMugHot, faPen, faImage, faUser, faEnvelope, faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 
   const route = useRoute()
+  const isInvite = computed(() => /^\/orcgame\/join(?:\/|$)/.test(route.path))
   const carousel = ref(null)
   const mobileMenuOpen = ref(false)
 
@@ -28,7 +29,7 @@
   // Hide BMAC on /clarity/* (Apple App Store guideline 3.1.1 — no external payment links in app web views)
   // Also hide when running inside a native iOS WKWebView (UA contains iPhone/iPad but not "Safari")
   const showBmac = computed(() => {
-    if (route.path.startsWith('/clarity')) return false
+    if (isInvite.value || route.path.startsWith('/clarity')) return false
     if (import.meta.client) {
       const ua = navigator.userAgent
       if (/iPhone|iPad|iPod/.test(ua) && !/Safari/.test(ua)) return false
@@ -42,7 +43,10 @@
     }
   }
 
-  const { data } = await useAsyncData('images', () => {
+  // Dynamic invitations work independently of the blog's content database.
+  const photoKey = computed(() => isInvite.value ? 'invite-no-photos' : 'images')
+  const { data } = await useAsyncData(photoKey, () => {
+    if (isInvite.value) return Promise.resolve([])
     return queryCollection('images')
       .where('draft', '=', false)
       .order('date', 'DESC')
@@ -146,7 +150,7 @@
         </ul>
 
         <!-- Recent photos carousel -->
-        <div class="relative">
+        <div v-if="!isInvite" class="relative">
           <button @click="scrollCarousel(-1)" class="absolute left-0 top-20 -translate-y-1/2 z-10 bg-black/20 hover:bg-black/40 text-gray-800 dark:text-white rounded-r px-1 py-3 transition-colors" aria-label="Previous">&lsaquo;</button>
           <ul ref="carousel" class="flex snap-x gap-3 overflow-x-auto pb-2 scroll-smooth" style="scrollbar-width: none;">
             <li v-for="image of data" :key="image.path" class="flex-shrink-0 snap-start">

@@ -149,3 +149,27 @@ From the project root, copy tests/fixtures/diagram-test.md into content/
 and run `npm run dev -- --port 3030`. In another terminal, run
 `node tests/ui/diagrams.mjs` from the root. Remove the temporary content
 file afterwards so the test article stays out of the published site.
+
+## OrcGame invitations
+
+Share links on `https://www.craigpeters.me/orcgame/join/004217`. Use the
+`www` host directly because the apex redirects and Apple requires the
+[association file](https://www.craigpeters.me/.well-known/apple-app-site-association)
+to load over HTTPS without a redirect.
+
+The final path segment is exactly six ASCII digits, including leading zeroes.
+The optional `expires` query parameter is the original room search deadline
+in Unix seconds (10 digits). A browser can show the code and joining steps,
+but cannot check whether the host is still waiting. Never treat an invite
+as proof of identity. Anyone who has the link has the code.
+
+The iOS target needs `applinks:www.craigpeters.me` in Associated Domains.
+Verify its signed application identifier matches the one in the association
+file. Apple’s six question marks restrict the path length. The app must still
+validate the host, path, digits and deadline before offering to join.
+
+After installing the root and UI test dependencies, run `npm run build` and
+`npx wrangler dev --local --port 3030`. In another terminal, run
+`node tests/ui/orcgame.mjs` with Chromium installed as described above.
+Use `SITE_URL` to test a preview or the live site after deployment. Check
+the app handoff separately by tapping a shared link in Messages on an iPhone.
